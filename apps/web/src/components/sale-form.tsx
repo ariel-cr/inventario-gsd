@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { createSale, CreateSaleInput, Product } from "@/lib/api";
+import { getProductStockAlert, stockAlertCopy } from "@/lib/stock-alert";
 
 type SaleFormProps = {
   products: Product[];
@@ -39,6 +40,12 @@ export function SaleForm({ products, onSaved }: SaleFormProps) {
 
   const selectedProduct =
     products.find((product) => product._id === form.productId) ?? null;
+  const selectedStockAlert = selectedProduct
+    ? getProductStockAlert(selectedProduct)
+    : null;
+  const selectedStockCopy = selectedStockAlert
+    ? stockAlertCopy[selectedStockAlert.level]
+    : null;
 
   const previewTotal = useMemo(() => {
     if (!selectedProduct || !Number.isFinite(form.quantity) || form.quantity <= 0) {
@@ -224,15 +231,74 @@ export function SaleForm({ products, onSaved }: SaleFormProps) {
             padding: "16px",
             backgroundColor: "#F6E2D5",
             display: "grid",
-            gap: "4px",
+            gap: "12px",
           }}
         >
-          <span style={{ color: "#4E6172", fontSize: "14px", fontWeight: 700 }}>
-            Stock actual
-          </span>
-          <strong style={{ fontSize: "28px", color: "#233241" }}>
-            {selectedProduct?.currentStock ?? 0}
-          </strong>
+          <div style={{ display: "grid", gap: "4px" }}>
+            <span style={{ color: "#4E6172", fontSize: "14px", fontWeight: 700 }}>
+              Stock actual
+            </span>
+            <strong style={{ fontSize: "28px", color: "#233241" }}>
+              {selectedProduct?.currentStock ?? 0}
+            </strong>
+          </div>
+
+          {selectedStockAlert && selectedStockCopy ? (
+            <div
+              style={{
+                borderRadius: "12px",
+                padding: "12px 14px",
+                backgroundColor:
+                  selectedStockAlert.level === "out" ? "#F8E2DF" : "#FFF4E4",
+                border: `1px solid ${
+                  selectedStockAlert.level === "out"
+                    ? "rgba(185, 56, 47, 0.24)"
+                    : "rgba(201, 122, 26, 0.24)"
+                }`,
+                display: "grid",
+                gap: "6px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "8px",
+                  alignItems: "center",
+                }}
+              >
+                <span
+                  style={{
+                    borderRadius: "999px",
+                    padding: "4px 10px",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    backgroundColor:
+                      selectedStockAlert.level === "out" ? "#F3D8D5" : "#F6E2D5",
+                    color:
+                      selectedStockAlert.level === "out" ? "#B9382F" : "#C97A1A",
+                  }}
+                >
+                  {selectedStockCopy.label}
+                </span>
+                <span
+                  style={{
+                    color:
+                      selectedStockAlert.level === "out" ? "#B9382F" : "#4E6172",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                  }}
+                >
+                  {selectedStockAlert.level === "out"
+                    ? "No conviene registrar esta venta hasta reponer existencias."
+                    : "Confirma la cantidad porque el producto ya esta en su minimo."}
+                </span>
+              </div>
+              <p style={{ margin: 0, color: "#314354", lineHeight: 1.5 }}>
+                {selectedStockCopy.detail}
+              </p>
+            </div>
+          ) : null}
         </div>
 
         <div
