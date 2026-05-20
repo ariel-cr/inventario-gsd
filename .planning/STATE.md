@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: verifying
-stopped_at: Completed 04-02-PLAN.md
-last_updated: "2026-05-20T12:52:35.426Z"
+status: verified
+stopped_at: Milestone v1.0 UAT passed 17/17 (2 issues found and fixed in-session)
+last_updated: "2026-05-20T15:30:00Z"
 last_activity: 2026-05-20
 progress:
   total_phases: 4
@@ -27,7 +27,7 @@ See: .planning/PROJECT.md (updated 2026-05-19)
 
 Phase: 4 of 4 (Alertas y Pulido)
 Plan: 2 of 2 in current phase
-Status: Phase complete — ready for verification
+Status: Milestone v1.0 verified — UAT 17/17 passed (see 04-UAT.md)
 Last activity: 2026-05-20
 
 Progress: [██████████] 100%
@@ -85,6 +85,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-05-20T12:52:35.172Z
-Stopped at: Completed 04-02-PLAN.md
+Last session: 2026-05-20
+Stopped at: Milestone v1.0 end-to-end UAT complete — 17/17 passed. 2 issues
+found (web scripts non-portable, shell not responsive) were fixed and
+re-verified in-session (commits 539303e, 65a5aba). UAT in 04-UAT.md.
 Resume file: None

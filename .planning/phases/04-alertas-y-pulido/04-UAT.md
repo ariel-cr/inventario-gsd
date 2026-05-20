@@ -5,7 +5,8 @@ scope: milestone-v1.0-end-to-end
 source: [01-01-SUMMARY.md, 01-02-SUMMARY.md, 02-01-SUMMARY.md, 02-02-SUMMARY.md, 03-01-SUMMARY.md, 03-02-SUMMARY.md, 04-01-SUMMARY.md, 04-02-SUMMARY.md]
 method: automated — NestJS API exercised directly (41 checks) + Playwright/Chromium driving the real UI (browser, screenshots, interactions)
 started: 2026-05-20T13:05:00Z
-updated: 2026-05-20T14:45:00Z
+updated: 2026-05-20T15:30:00Z
+outcome: passed — 17/17 (2 issues found during UAT were fixed and re-verified in-session)
 ---
 
 ## Current Test
@@ -16,9 +17,8 @@ updated: 2026-05-20T14:45:00Z
 
 ### 1. Cold Start Smoke Test
 expected: Fresh stack start — .env created, MongoDB up, API on :3001 boots clean, seed loads demo products into empty DB, web on :3000 serves http://localhost:3000/productos with live data.
-result: issue
-reported: "API + MongoDB + seed arrancan perfecto (2 productos demo cargados). El frontend NO arranca con el comando documentado `npm run dev:web` en Windows: el script usa sintaxis bash `${WEB_PORT:-3000}` que cmd.exe no expande. Se levantó con un workaround (invocar next directamente)."
-severity: major
+result: pass
+notes: API + MongoDB + seed arrancan perfecto (2 productos demo cargados). RESUELTO — el frontend fallaba con `npm run dev:web` en Windows por la sintaxis bash `${WEB_PORT:-3000}`; corregido en commit 539303e (scripts dev/start usan `-p 3000` portable). Verificado: `npm run dev:web` arranca en :3000 (Ready 4.3s, HTTP 200).
 
 ### 2. Open Catalog Without Login
 expected: Navigating to http://localhost:3000 lands directly in the app (no login/sign-up screen). The catalog is reachable at /productos showing products in a clear table with name, stock, price.
@@ -90,45 +90,30 @@ notes: Alerta inline confirmada en ambos formularios para productos en alerta; u
 
 ### 17. Responsive Layout Polish
 expected: Resizing the browser to a narrow width keeps all three main views (Productos, Movimientos, Ventas) readable — panels and cards stack cleanly, alerts and badges stay visible, and the sidebar/navigation stays intact.
-result: issue
-reported: "A >=600px de ancho el layout es correcto (sin desbordamiento en 1366/1024/820/600px). Por debajo de ~600px (móvil, probado a 390px) hay desbordamiento horizontal de ~200px: la sidebar de ancho fijo no cede espacio y se cortan columnas de la tabla y texto. La navegación sigue accesible."
-severity: minor
+result: pass
+notes: RESUELTO — la sidebar de ancho fijo causaba ~200px de desbordamiento bajo 600px; corregido en commit 65a5aba (shell movido a globals.css con media query max-width:768px que apila la sidebar). Verificado: cero desbordamiento horizontal de 1366px a 390px en las 3 vistas; el layout desktop quedó intacto.
 
 ## Summary
 
 total: 17
-passed: 15
-issues: 2
+passed: 17
+issues: 0
 pending: 0
 skipped: 0
 blocked: 0
 
 ## Gaps
 
-- truth: "El frontend arranca con el comando documentado (npm run dev:web)"
-  status: failed
-  reason: "User reported: el script 'dev' (y 'start') de apps/web usa sintaxis de shell bash '${WEB_PORT:-3000}' que cmd.exe de Windows no expande; next dev recibe el literal como puerto y falla con exit 1."
-  severity: major
-  test: 1
-  root_cause: "apps/web/package.json — los scripts 'dev' y 'start' usan expansión de variable POSIX no portable a Windows/cmd.exe."
-  artifacts:
-    - path: "apps/web/package.json"
-      issue: "dev: 'next dev -p ${WEB_PORT:-3000}' y start: 'next start -p ${WEB_PORT:-3000}' — sintaxis bash, falla en cmd.exe."
-  missing:
-    - "Hacer los scripts portables: usar cross-env, o un puerto fijo ('next dev -p 3000'), o leer el puerto via process.env en next.config en lugar de expansión de shell."
-  debug_session: ""
+Los 2 issues encontrados durante el UAT fueron diagnosticados y corregidos
+en esta misma sesión:
 
-- truth: "Las vistas principales se mantienen legibles en anchos reducidos (móvil)"
-  status: failed
-  reason: "User reported: por debajo de ~600px hay desbordamiento horizontal (~200px a 390px); la sidebar de ancho fijo no cede espacio. A >=600px el layout es correcto."
-  severity: minor
-  test: 17
-  root_cause: "El shell (apps/web/src/app/layout.tsx + apps/web/src/components/app-sidebar.tsx) usa estilos inline — que no admiten media queries — con una sidebar de width fijo 260px y sin breakpoint para apilar/colapsar en viewports estrechos. Coincide con la decisión de Phase 4 de 'no alterar la sidebar'."
-  artifacts:
-    - path: "apps/web/src/components/app-sidebar.tsx"
-      issue: "<aside> con width:'260px' fijo, sin comportamiento responsive."
-    - path: "apps/web/src/app/layout.tsx"
-      issue: "Shell flex-row con estilos inline; sin media query para reflujo en móvil."
-  missing:
-    - "Dar comportamiento responsive a la sidebar (apilar arriba o colapsar) bajo ~600-768px — requiere CSS con media queries en lugar de estilos inline — o documentar explícitamente que el alcance soportado es solo desktop."
-  debug_session: ""
+- RESUELTO (commit 539303e) — Test 1: scripts `dev`/`start` de `apps/web`
+  usaban sintaxis bash `${WEB_PORT:-3000}` no portable a Windows. Ahora usan
+  `-p 3000`. Verificado: `npm run dev:web` arranca en :3000.
+
+- RESUELTO (commit 65a5aba) — Test 17: shell con sidebar de ancho fijo
+  causaba ~200px de desbordamiento horizontal bajo 600px. Layout del shell
+  movido a `globals.css` con media query `max-width:768px` que apila la
+  sidebar. Verificado: cero desbordamiento de 1366px a 390px; desktop intacto.
+
+No quedan gaps abiertos. Milestone v1.0 verificado de punta a punta.

@@ -13,9 +13,9 @@ El proyecto avanzara desde una base funcional minima hasta una app simple de inv
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Catalogo Base** - Crear la base de la aplicacion y la gestion de productos
-- [ ] **Phase 2: Movimientos de Inventario** - Registrar entradas y salidas con stock actualizado
-- [ ] **Phase 3: Ventas e Historial** - Registrar ventas y conservar el historial
+- [x] **Phase 1: Catalogo Base** - Crear la base de la aplicacion y la gestion de productos (completed 2026-05-20)
+- [x] **Phase 2: Movimientos de Inventario** - Registrar entradas y salidas con stock actualizado (completed 2026-05-20)
+- [x] **Phase 3: Ventas e Historial** - Registrar ventas y conservar el historial (completed 2026-05-20)
 - [x] **Phase 4: Alertas y Pulido** - Mostrar alertas de stock bajo y cerrar la experiencia de presentacion (completed 2026-05-20)
 
 ## Phase Details
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 -> 2 -> 3 -> 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Catalogo Base | 0/2 | Not started | - |
-| 2. Movimientos de Inventario | 0/2 | Not started | - |
-| 3. Ventas e Historial | 0/2 | Not started | - |
-| 4. Alertas y Pulido | 2/2 | Complete   | 2026-05-20 |
+| 1. Catalogo Base | 2/2 | Complete | 2026-05-20 |
+| 2. Movimientos de Inventario | 2/2 | Complete | 2026-05-20 |
+| 3. Ventas e Historial | 2/2 | Complete | 2026-05-20 |
+| 4. Alertas y Pulido | 2/2 | Complete | 2026-05-20 |
