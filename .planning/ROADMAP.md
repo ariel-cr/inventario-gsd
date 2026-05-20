@@ -98,9 +98,13 @@ Plans:
 **Plans:** 2 plans
 
 Plans:
+**Wave 1**
 
-- [ ] 04-01: Implementar reglas y visualizacion de alertas de stock bajo
-- [ ] 04-02: Ajustar presentacion y consistencia final de la app
+- [ ] 04-01-PLAN.md — Implementar reglas y visualizacion de alertas de stock bajo
+
+**Wave 2** *(blocked on Wave 1 completion)*
+
+- [ ] 04-02-PLAN.md — Ajustar presentacion y consistencia final de la app
 
 ## Progress
 
