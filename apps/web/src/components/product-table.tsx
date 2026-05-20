@@ -1,6 +1,7 @@
 "use client";
 
 import { Product } from "@/lib/api";
+import { getProductStockAlert } from "@/lib/stock-alert";
 
 type ProductTableProps = {
   products: Product[];
@@ -40,6 +41,9 @@ export function ProductTable({
         <tbody>
           {products.map((product) => {
             const isSelected = product._id === selectedProductId;
+            const stockAlert = getProductStockAlert(product);
+            const isLowStock = stockAlert?.level === "low";
+            const isOutOfStock = stockAlert?.level === "out";
 
             return (
               <tr
@@ -47,7 +51,13 @@ export function ProductTable({
                 onClick={() => onSelect(product)}
                 style={{
                   borderBottom: "1px solid #E8EDF2",
-                  backgroundColor: isSelected ? "#F6E2D5" : "transparent",
+                  backgroundColor: isSelected
+                    ? "#F6E2D5"
+                    : isOutOfStock
+                      ? "#FDF0EE"
+                      : isLowStock
+                        ? "#FBF1E4"
+                        : "transparent",
                   cursor: "pointer",
                 }}
               >
@@ -55,8 +65,31 @@ export function ProductTable({
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.category}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{formatPrice(product.price)}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.initialStock}</td>
-                <td style={{ padding: "14px 12px 14px 0", fontWeight: 700 }}>
-                  {product.currentStock}
+                <td
+                  style={{
+                    padding: "14px 12px 14px 0",
+                    fontWeight: 700,
+                    color: isOutOfStock ? "#B9382F" : isLowStock ? "#C97A1A" : "#233241",
+                  }}
+                >
+                  <div style={{ display: "grid", gap: "6px", justifyItems: "start" }}>
+                    <span>{product.currentStock}</span>
+                    {stockAlert ? (
+                      <span
+                        style={{
+                          borderRadius: "999px",
+                          padding: "4px 10px",
+                          fontSize: "14px",
+                          fontWeight: 700,
+                          backgroundColor:
+                            stockAlert.level === "out" ? "#F3D8D5" : "#FBE7CC",
+                          color: stockAlert.level === "out" ? "#B9382F" : "#8A5317",
+                        }}
+                      >
+                        {stockAlert.label}
+                      </span>
+                    ) : null}
+                  </div>
                 </td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.minimumStock}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>
