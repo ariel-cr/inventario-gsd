@@ -29,8 +29,8 @@
 
 ### Alertas
 
-- [ ] **ALRT-01**: User can identificar productos con stock bajo
-- [ ] **ALRT-02**: User can ver una alerta visual cuando el stock de un producto llegue al minimo definido
+- [x] **ALRT-01**: User can identificar productos con stock bajo
+- [x] **ALRT-02**: User can ver una alerta visual cuando el stock de un producto llegue al minimo definido
 
 ### Interfaz
 
@@ -86,8 +86,8 @@
 | SALE-02 | Phase 3 | Pending |
 | SALE-03 | Phase 3 | Pending |
 | SALE-04 | Phase 3 | Pending |
-| ALRT-01 | Phase 4 | Pending |
-| ALRT-02 | Phase 4 | Pending |
+| ALRT-01 | Phase 4 | Complete |
+| ALRT-02 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 17 total
