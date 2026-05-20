@@ -41,9 +41,7 @@ Declared values (must be multiples of 4):
 | 2xl | 48px | Separation between page header and operational shell |
 | 3xl | 64px | Reserved for full-page spacing only |
 
-Exceptions: quantity stepper or numeric input hit area may use 44px minimum height for touch safety
-
-Source: scale inherited from `01-UI-SPEC.md`; 44px touch target is a default extension for the movement form.
+Source: scale inherited from `01-UI-SPEC.md`.
 
 ---
 
@@ -53,8 +51,8 @@ Source: scale inherited from `01-UI-SPEC.md`; 44px touch target is a default ext
 |------|------|--------|-------------|
 | Body | 16px | 400 | 1.5 |
 | Label | 14px | 600 | 1.4 |
-| Heading | 24px | 700 | 1.2 |
-| Display | 32px | 700 | 1.1 |
+| Heading | 24px | 600 | 1.2 |
+| Display | 32px | 600 | 1.1 |
 
 Source: inherited from `01-UI-SPEC.md`.
 
@@ -152,6 +150,7 @@ Source: `02-CONTEXT.md`, `ROADMAP.md`, and default choices for recent-list count
 - Los errores de validacion deben aparecer cerca del control correspondiente; no usar alert global para errores de formulario.
 - El mensaje de exito puede ser inline y breve: `Movimiento registrado correctamente.`
 - No pedir confirmacion modal para cada salida; la rapidez operativa prima mientras la validacion de stock negativo siga bloqueando el error.
+- Los controles tactiles del formulario deben mantener un hit area minimo de 44px cuando aplique; esta es una guia de accesibilidad y no un token de spacing.
 
 Source: `02-CONTEXT.md` plus established inline-validation pattern from `product-form.tsx`.
 
