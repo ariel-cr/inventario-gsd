@@ -48,6 +48,24 @@ export type CreateMovementInput = {
   quantity: number;
 };
 
+export type Sale = {
+  _id: string;
+  quantity: number;
+  unitPrice: number;
+  total: number;
+  createdAt?: string;
+  updatedAt?: string;
+  product: {
+    _id: string;
+    name: string;
+  } | null;
+};
+
+export type CreateSaleInput = {
+  productId: string;
+  quantity: number;
+};
+
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3001";
 
@@ -117,4 +135,15 @@ export async function createMovement(
 
 export async function listRecentMovements(limit = 6): Promise<Movement[]> {
   return request<Movement[]>(`/movements/recent?limit=${limit}`);
+}
+
+export async function createSale(input: CreateSaleInput): Promise<Sale> {
+  return request<Sale>("/sales", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function listSales(): Promise<Sale[]> {
+  return request<Sale[]>("/sales");
 }
