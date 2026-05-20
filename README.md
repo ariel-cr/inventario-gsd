@@ -53,3 +53,5 @@ npm run dev:web
 5. Usa `Nuevo producto` para crear un producto y vuelve al catalogo
 
 Si la base esta vacia, el backend cargara productos demo automaticamente.
+
+# inventario-gsd
