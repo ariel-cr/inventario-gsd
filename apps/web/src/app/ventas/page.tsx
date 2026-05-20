@@ -38,8 +38,8 @@ export default function VentasPage() {
   }, [loadData]);
 
   return (
-    <section style={{ display: "grid", gap: "24px" }}>
-      <header>
+    <section style={{ display: "grid", gap: "32px" }}>
+      <header style={{ display: "grid", gap: "12px", maxWidth: "720px" }}>
         <p style={{ margin: 0, color: "#4E6172", fontWeight: 700 }}>Ventas</p>
         <h1
           style={{
@@ -50,6 +50,10 @@ export default function VentasPage() {
         >
           Registrar ventas e historial
         </h1>
+        <p style={{ margin: 0, color: "#314354", lineHeight: 1.5 }}>
+          Registra ventas manuales con el stock actual visible y consulta el historial
+          reciente sin salir de la misma pantalla.
+        </p>
       </header>
 
       {error ? (
@@ -58,14 +62,18 @@ export default function VentasPage() {
 
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+          display: "flex",
+          flexWrap: "wrap",
           gap: "24px",
           alignItems: "start",
         }}
       >
-        <SaleForm products={products} onSaved={loadData} />
-        <SalesHistoryList sales={sales} loading={loading} />
+        <div style={{ flex: "1 1 380px", minWidth: 0 }}>
+          <SaleForm products={products} onSaved={loadData} />
+        </div>
+        <div style={{ flex: "1 1 320px", minWidth: 0 }}>
+          <SalesHistoryList sales={sales} loading={loading} />
+        </div>
       </div>
     </section>
   );

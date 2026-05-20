@@ -94,8 +94,8 @@ export default function ProductosPage() {
   }
 
   return (
-    <section style={{ display: "grid", gap: "24px" }}>
-      <header>
+    <section style={{ display: "grid", gap: "32px" }}>
+      <header style={{ display: "grid", gap: "12px", maxWidth: "720px" }}>
         <p style={{ margin: 0, color: "#4E6172", fontWeight: 700 }}>Productos</p>
         <h1
           style={{
@@ -106,6 +106,10 @@ export default function ProductosPage() {
         >
           Catalogo actual
         </h1>
+        <p style={{ margin: 0, color: "#314354", lineHeight: 1.5 }}>
+          Revisa existencias, detecta alertas de stock y ajusta el catalogo desde un
+          mismo flujo de trabajo.
+        </p>
       </header>
 
       {editingProduct ? (
@@ -117,7 +121,14 @@ export default function ProductosPage() {
         />
       ) : null}
 
-      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 2fr) 320px", gap: "24px" }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "24px",
+          alignItems: "start",
+        }}
+      >
         <div
           style={{
             backgroundColor: "#FFFFFF",
@@ -126,6 +137,8 @@ export default function ProductosPage() {
             boxShadow: "0 18px 32px rgba(35, 50, 65, 0.08)",
             display: "grid",
             gap: "20px",
+            flex: "2 1 640px",
+            minWidth: 0,
           }}
         >
           <ProductStatusFilter value={statusFilter} onChange={setStatusFilter} />
@@ -137,9 +150,9 @@ export default function ProductosPage() {
           ) : products.length === 0 ? (
             <>
               <h2 style={{ marginTop: 0 }}>Aun no hay productos registrados</h2>
-              <p style={{ marginBottom: 0 }}>
-                Crea tu primer producto desde la seccion Nuevo producto para empezar a
-                construir el catalogo.
+              <p style={{ margin: 0, color: "#314354", lineHeight: 1.5 }}>
+                Crea tu primer producto desde la ficha superior para empezar a construir
+                el catalogo.
               </p>
             </>
           ) : (
@@ -154,12 +167,14 @@ export default function ProductosPage() {
           )}
         </div>
 
-        <ProductDetailPanel
-          product={selectedProduct}
-          onEdit={(product) => setEditingProduct(product)}
-          onToggleStatus={handleToggleStatus}
-          busy={busy}
-        />
+        <div style={{ flex: "1 1 320px", minWidth: "280px" }}>
+          <ProductDetailPanel
+            product={selectedProduct}
+            onEdit={(product) => setEditingProduct(product)}
+            onToggleStatus={handleToggleStatus}
+            busy={busy}
+          />
+        </div>
       </div>
     </section>
   );

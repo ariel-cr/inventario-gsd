@@ -25,7 +25,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       >
         <div style={{ display: "flex", minHeight: "100vh" }}>
           <AppSidebar />
-          <main style={{ flex: 1, padding: "32px" }}>{children}</main>
+          <main
+            style={{
+              flex: 1,
+              minWidth: 0,
+              padding: "clamp(20px, 4vw, 32px)",
+            }}
+          >
+            <div
+              style={{
+                width: "100%",
+                maxWidth: "1280px",
+                margin: "0 auto",
+                minHeight: "100%",
+              }}
+            >
+              {children}
+            </div>
+          </main>
         </div>
       </body>
     </html>
