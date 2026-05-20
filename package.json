@@ -1,0 +1,16 @@
+{
+  "name": "inventario-simple",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run start:dev",
+    "build:web": "npm --workspace apps/web run build",
+    "build:api": "npm --workspace apps/api run build",
+    "test:api": "npm --workspace apps/api run test:e2e",
+    "lint:web": "npm --workspace apps/web run lint"
+  }
+}
