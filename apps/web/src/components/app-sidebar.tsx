@@ -16,12 +16,11 @@ export function AppSidebar() {
 
   return (
     <aside
+      className="app-sidebar"
       style={{
         backgroundColor: "#D9E2EC",
-        width: "260px",
         padding: "32px 20px",
         borderRight: "1px solid rgba(50, 70, 90, 0.12)",
-        minHeight: "100vh",
       }}
     >
       <div style={{ marginBottom: "32px" }}>

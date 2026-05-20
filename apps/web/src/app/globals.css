@@ -1,0 +1,32 @@
+/* App shell layout — kept in CSS (not inline styles) so it can use
+   media queries for responsive behavior on narrow viewports. */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  flex-shrink: 0;
+  width: 260px;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  padding: clamp(20px, 4vw, 32px);
+}
+
+/* Below tablet width the fixed sidebar no longer fits beside the content,
+   so the shell stacks vertically: sidebar on top, main view below.
+   width:auto lets flexbox stretch the sidebar to the full width with the
+   correct box model (its padding/border are accounted for, no overflow). */
+@media (max-width: 768px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: auto;
+  }
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
+import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Inventario Simple",
@@ -23,15 +24,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             '"Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
         }}
       >
-        <div style={{ display: "flex", minHeight: "100vh" }}>
+        <div className="app-shell">
           <AppSidebar />
-          <main
-            style={{
-              flex: 1,
-              minWidth: 0,
-              padding: "clamp(20px, 4vw, 32px)",
-            }}
-          >
+          <main className="app-main">
             <div
               style={{
                 width: "100%",
