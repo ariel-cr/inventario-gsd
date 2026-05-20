@@ -1,6 +1,7 @@
 "use client";
 
 import { Product } from "@/lib/api";
+import { getProductStockAlert } from "@/lib/stock-alert";
 
 type ProductDetailPanelProps = {
   product: Product | null;
@@ -19,6 +20,8 @@ export function ProductDetailPanel({
   onToggleStatus,
   busy,
 }: ProductDetailPanelProps) {
+  const stockAlert = product ? getProductStockAlert(product) : null;
+
   return (
     <aside
       style={{
@@ -61,6 +64,50 @@ export function ProductDetailPanel({
               {product.status === "inactive" ? "Inactivo" : "Activo"}
             </span>
           </div>
+
+          {stockAlert ? (
+            <section
+              style={{
+                borderRadius: "12px",
+                border: `1px solid ${
+                  stockAlert.level === "out" ? "#E0A39D" : "#E8C48D"
+                }`,
+                backgroundColor:
+                  stockAlert.level === "out" ? "#FDF0EE" : "#FBF1E4",
+                padding: "16px",
+                display: "grid",
+                gap: "10px",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  gap: "12px",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                }}
+              >
+                <strong style={{ color: "#233241" }}>Atencion de inventario</strong>
+                <span
+                  style={{
+                    borderRadius: "999px",
+                    padding: "4px 10px",
+                    fontSize: "14px",
+                    fontWeight: 700,
+                    backgroundColor:
+                      stockAlert.level === "out" ? "#F3D8D5" : "#FBE7CC",
+                    color: stockAlert.level === "out" ? "#B9382F" : "#8A5317",
+                  }}
+                >
+                  {stockAlert.label}
+                </span>
+              </div>
+              <p style={{ margin: 0, color: "#314354" }}>
+                {stockAlert.detail} Stock actual: {product.currentStock} unidades.
+              </p>
+            </section>
+          ) : null}
 
           <dl
             style={{
