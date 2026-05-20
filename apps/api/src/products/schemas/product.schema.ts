@@ -21,6 +21,9 @@ export class Product {
   initialStock!: number;
 
   @Prop({ required: true })
+  currentStock!: number;
+
+  @Prop({ required: true })
   minimumStock!: number;
 
   @Prop({ default: "active" })

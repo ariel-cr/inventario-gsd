@@ -8,6 +8,7 @@ export type Product = {
   category: string;
   price: number;
   initialStock: number;
+  currentStock: number;
   minimumStock: number;
   status: ProductStatus;
   createdAt?: string;
@@ -24,6 +25,28 @@ export type CreateProductInput = {
 };
 
 export type UpdateProductInput = Partial<CreateProductInput>;
+
+export type MovementType = "entrada" | "salida";
+
+export type Movement = {
+  _id: string;
+  type: MovementType;
+  quantity: number;
+  createdAt?: string;
+  updatedAt?: string;
+  product: {
+    _id: string;
+    name: string;
+    currentStock: number;
+    status: ProductStatus;
+  } | null;
+};
+
+export type CreateMovementInput = {
+  type: MovementType;
+  productId: string;
+  quantity: number;
+};
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3001";
@@ -77,4 +100,21 @@ export async function updateProductStatus(
     method: "PATCH",
     body: JSON.stringify({ status }),
   });
+}
+
+export async function listActiveProducts(): Promise<Product[]> {
+  return listProducts("active");
+}
+
+export async function createMovement(
+  input: CreateMovementInput,
+): Promise<Movement> {
+  return request<Movement>("/movements", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function listRecentMovements(limit = 6): Promise<Movement[]> {
+  return request<Movement[]>(`/movements/recent?limit=${limit}`);
 }

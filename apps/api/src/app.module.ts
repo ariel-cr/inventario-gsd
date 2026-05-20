@@ -1,6 +1,7 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
 import { DatabaseModule } from "./database/database.module";
+import { MovementsModule } from "./movements/movements.module";
 import { ProductsModule } from "./products/products.module";
 
 @Module({
@@ -10,6 +11,7 @@ import { ProductsModule } from "./products/products.module";
     }),
     DatabaseModule,
     ProductsModule,
+    MovementsModule,
   ],
 })
 export class AppModule {}

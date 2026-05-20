@@ -34,6 +34,7 @@ export class ProductsService {
   async create(payload: CreateProductDto) {
     const product = await this.productModel.create({
       ...payload,
+      currentStock: payload.initialStock,
       status: "active",
     });
 
@@ -60,6 +61,11 @@ export class ProductsService {
       throw new BadRequestException(
         "El stock minimo no puede ser mayor que el stock inicial.",
       );
+    }
+
+    if (typeof payload.initialStock === "number") {
+      const stockDelta = payload.initialStock - existingProduct.initialStock;
+      existingProduct.currentStock += stockDelta;
     }
 
     Object.assign(existingProduct, payload);
@@ -94,7 +100,11 @@ export class ProductsService {
 
     if (count === 0) {
       await this.productModel.insertMany(
-        defaultProducts.map((product) => ({ ...product, status: "active" })),
+        defaultProducts.map((product) => ({
+          ...product,
+          currentStock: product.initialStock,
+          status: "active",
+        })),
       );
     }
   }
