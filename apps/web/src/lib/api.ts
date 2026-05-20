@@ -1,4 +1,5 @@
 export type ProductStatus = "active" | "inactive";
+export type ProductStatusFilter = ProductStatus | "all";
 
 export type Product = {
   _id: string;
@@ -22,6 +23,8 @@ export type CreateProductInput = {
   minimumStock: number;
 };
 
+export type UpdateProductInput = Partial<CreateProductInput>;
+
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "http://localhost:3001";
 
@@ -43,13 +46,35 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export async function listProducts(): Promise<Product[]> {
-  return request<Product[]>("/products");
+export async function listProducts(
+  status: ProductStatusFilter = "active",
+): Promise<Product[]> {
+  return request<Product[]>(`/products?status=${status}`);
 }
 
 export async function createProduct(input: CreateProductInput): Promise<Product> {
   return request<Product>("/products", {
     method: "POST",
     body: JSON.stringify(input),
+  });
+}
+
+export async function updateProduct(
+  id: string,
+  input: UpdateProductInput,
+): Promise<Product> {
+  return request<Product>(`/products/${id}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+}
+
+export async function updateProductStatus(
+  id: string,
+  status: ProductStatus,
+): Promise<Product> {
+  return request<Product>(`/products/${id}/status`, {
+    method: "PATCH",
+    body: JSON.stringify({ status }),
   });
 }
