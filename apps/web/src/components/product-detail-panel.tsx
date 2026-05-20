@@ -75,6 +75,7 @@ export function ProductDetailPanel({
               ["Categoria", product.category],
               ["Precio", formatPrice(product.price)],
               ["Stock inicial", String(product.initialStock)],
+              ["Stock actual", String(product.currentStock)],
               ["Stock minimo", String(product.minimumStock)],
             ].map(([label, value]) => (
               <div key={label} style={{ display: "grid", gap: "4px" }}>

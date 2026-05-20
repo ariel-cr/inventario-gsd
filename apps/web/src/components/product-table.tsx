@@ -28,7 +28,7 @@ export function ProductTable({
       <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ textAlign: "left", borderBottom: "1px solid #C8D3DE" }}>
-            {["Nombre", "Categoria", "Precio", "Stock inicial", "Stock minimo", "Estado", "Acciones"].map(
+            {["Nombre", "Categoria", "Precio", "Stock inicial", "Stock actual", "Stock minimo", "Estado", "Acciones"].map(
               (column) => (
                 <th key={column} style={{ padding: "0 12px 12px 0", color: "#4E6172" }}>
                   {column}
@@ -55,6 +55,9 @@ export function ProductTable({
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.category}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{formatPrice(product.price)}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.initialStock}</td>
+                <td style={{ padding: "14px 12px 14px 0", fontWeight: 700 }}>
+                  {product.currentStock}
+                </td>
                 <td style={{ padding: "14px 12px 14px 0" }}>{product.minimumStock}</td>
                 <td style={{ padding: "14px 12px 14px 0" }}>
                   {product.status === "active" ? "Activo" : "Inactivo"}

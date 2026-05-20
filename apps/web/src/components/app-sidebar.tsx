@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, PlusSquare } from "lucide-react";
+import { ArrowLeftRight, Boxes, PlusSquare } from "lucide-react";
 
 const links = [
   { href: "/productos", label: "Productos", icon: Boxes },
+  { href: "/movimientos", label: "Movimientos", icon: ArrowLeftRight },
   { href: "/nuevo-producto", label: "Nuevo producto", icon: PlusSquare },
 ];
 
